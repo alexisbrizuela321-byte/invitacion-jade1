@@ -1,0 +1,784 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* BODY */
+body {
+    background: #000;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100dvh;
+    overflow: hidden;
+    touch-action: manipulation;
+    position: relative;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* ======================================= */
+/* PHONE CONTAINER */
+/* ======================================= */
+.phone-container {
+    position: relative;
+    width: min(420px, 100vw);
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #000;
+    border-left: 2px solid rgba(255, 255, 255, 0.12);
+    border-right: 2px solid rgba(255, 255, 255, 0.12);
+    box-shadow:
+        0 0 25px rgba(255, 255, 255, 0.08),
+        inset 0 0 35px rgba(255, 255, 255, 0.03);
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* ======================================= */
+/* CONTENIDO */
+/* ======================================= */
+.content {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    padding: 45px 28px 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: center;
+}
+
+/* ======================================= */
+/* ANIMACIÓN AL HACER SCROLL */
+/* ======================================= */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ======================================= */
+/* DIVISOR ORNAMENTAL */
+/* ======================================= */
+.divider {
+    width: 100%;
+    max-width: 260px;
+    margin-top: 36px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 12px;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+}
+
+/* ======================================= */
+/* TEXTOS PRINCIPALES */
+/* ======================================= */
+.te-invito {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    color: rgba(255, 255, 255, 0.65);
+    margin-bottom: 8px;
+    text-align: center;
+    width: 100%;
+    text-shadow: 0 0 8px rgba(0, 0, 0, 0.9), 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.birthday {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 7px;
+    color: #ffffff;
+    text-align: center;
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+.age-15 {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(90px, 24vw, 115px);
+    font-weight: 400;
+    line-height: 0.95;
+    color: #ffffff;
+    text-align: center;
+    width: 100%;
+    margin-top: 0;
+    margin-bottom: 45px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.15);
+}
+
+.jade-name {
+    position: relative;
+    display: inline-block;
+    width: auto;
+    max-width: 100%;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(85px, 24vw, 130px);
+    color: #ffffff;
+    text-align: center;
+    margin-top: 5px;
+    line-height: 0.9;
+    text-shadow:
+        0 0 12px rgba(255, 255, 255, 0.7),
+        0 0 30px rgba(255, 255, 255, 0.4),
+        0 0 50px rgba(255, 255, 255, 0.2);
+    animation: jadeGlow 4s infinite ease-in-out;
+}
+
+.jade-name::before {
+    content: '✦';
+    position: absolute;
+    top: 12%;
+    left: -24px;
+    font-size: 18px;
+    color: #ffffff;
+    opacity: 0.7;
+    animation: starTwinkle 3s infinite ease-in-out;
+    text-shadow: 0 0 8px #ffffff;
+}
+
+.jade-name::after {
+    content: '✦';
+    position: absolute;
+    bottom: 12%;
+    right: -24px;
+    font-size: 16px;
+    color: #ffffff;
+    opacity: 0.6;
+    animation: starTwinkle 4s infinite ease-in-out;
+    text-shadow: 0 0 8px #ffffff;
+}
+
+@keyframes jadeGlow {
+    0%, 100% { filter: brightness(1); transform: scale(1); }
+    50% { filter: brightness(1.12); transform: scale(1.015); }
+}
+
+@keyframes starTwinkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+    50% { opacity: 1; transform: scale(1.35) rotate(25deg); }
+}
+
+/* ======================================= */
+/* DESTELLOS FIJOS DEL FONDO */
+/* ======================================= */
+.sparkle {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: #ffffff;
+    border-radius: 50%;
+    z-index: 2;
+    pointer-events: none;
+    box-shadow: 0 0 10px #ffffff, 0 0 20px #ffffff, 0 0 40px #ffffff;
+    animation: sparkleAnimation 3s infinite ease-in-out;
+}
+
+.sparkle:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; }
+.sparkle:nth-child(2) { top: 18%; right: 12%; animation-delay: 1s; }
+.sparkle:nth-child(3) { top: 70%; left: 10%; animation-delay: 2s; }
+.sparkle:nth-child(4) { bottom: 12%; right: 15%; animation-delay: 0.5s; }
+.sparkle:nth-child(5) { top: 40%; right: 5%; animation-delay: 1.5s; }
+
+@keyframes sparkleAnimation {
+    0%, 100% { opacity: 0.2; transform: scale(0.6); }
+    50% { opacity: 1; transform: scale(1.8); }
+}
+
+/* ======================================= */
+/* PARTICULAS INTERIORES */
+/* ======================================= */
+.floating-particles {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.floating-particles::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.95) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.7) 2px, transparent 2px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.45) 1px, transparent 1px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.5px, transparent 1.5px);
+    background-size: 90px 90px, 140px 140px, 180px 180px, 220px 220px;
+    background-position: 10px 20px, 40px 80px, 120px 40px, 200px 120px;
+    opacity: 0.45;
+    animation: particlesMove 18s linear infinite;
+}
+
+.floating-particles::after {
+    content: '✦ ✧ ✦ ✧ ✦ ✧ ✦';
+    position: absolute;
+    inset: 0;
+    font-size: 14px;
+    letter-spacing: 65px;
+    line-height: 120px;
+    color: rgba(255, 255, 255, 0.8);
+    opacity: 0.35;
+    text-shadow: 0 0 8px #ffffff, 0 0 18px rgba(255, 255, 255, 0.7);
+    animation: starsFloat 12s ease-in-out infinite;
+}
+
+@keyframes particlesMove {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+@keyframes starsFloat {
+    0%, 100% { opacity: 0.2; transform: translateY(0); }
+    50% { opacity: 0.5; transform: translateY(-10px); }
+}
+
+/* ======================================= */
+/* DECORACIONES MARTINI */
+/* ======================================= */
+.martini {
+    position: absolute;
+    top: 75px;
+    left: -35px;
+    width: 95px;
+    height: 140px;
+    background-image: url('martini.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: 1;
+    opacity: 0.45;
+    transform: rotate(-12deg);
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.08));
+}
+
+.martini-right {
+    top: 45%;
+    right: -35px;
+    left: auto;
+    transform: translateY(-50%) rotate(12deg) scaleX(-1);
+    opacity: 0.28;
+}
+
+.martini-bottom-left {
+    bottom: 60px;
+    left: -35px;
+    right: auto;
+    top: auto;
+    width: 90px;
+    height: 130px;
+    opacity: 0.3;
+    transform: rotate(-10deg);
+}
+
+/* ======================================= */
+/* CUENTA REGRESIVA */
+/* ======================================= */
+.countdown-container {
+    margin-top: 32px;
+    text-align: center;
+    width: 100%;
+}
+
+.countdown-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.55);
+    margin-bottom: 15px;
+}
+
+.countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+}
+
+.countdown-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.countdown-number {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: #ffffff;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba(0, 0, 0, 0.85);
+}
+
+.countdown-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 300;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-top: 5px;
+}
+
+/* ======================================= */
+/* FECHA, HORA Y LUGAR */
+/* ======================================= */
+.event-details {
+    margin-top: 32px;
+    padding: 18px 16px;
+    width: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.event-date {
+    font-family: 'Cinzel', serif;
+    font-size: 15px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.event-time {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    color: rgba(255, 255, 255, 0.85);
+}
+
+.event-place {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+/* ======================================= */
+/* BOTÓN UBICACIÓN Y TARJETA DRESS CODE */
+/* ======================================= */
+.button-container {
+    margin-top: 36px;
+    margin-bottom: 4px;
+    text-align: center;
+    width: 100%;
+}
+
+.btn-invitacion {
+    display: inline-block;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 15px 35px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+.btn-invitacion:active,
+.btn-invitacion:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: scale(1.02);
+}
+
+.dress-card {
+    width: 100%;
+    margin-top: 36px;
+    padding: 18px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+
+.dress-icon {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.dress-code {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.dress-note {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    letter-spacing: 0.6px;
+    color: rgba(255, 255, 255, 0.58);
+}
+
+/* ======================================= */
+/* PANTALLA DE BIENVENIDA */
+/* ======================================= */
+.welcome-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    background: radial-gradient(circle, #000000 0%, #0b100e 100%);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.welcome-content {
+    text-align: center;
+    padding: 20px;
+    animation: fadeInWelcome 1.5s ease;
+}
+
+.welcome-initials {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 80px;
+    color: #dfdfdf;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    margin-bottom: 24px;
+}
+
+.welcome-btn {
+    font-family: 'Montserrat', sans-serif;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid #ffffff;
+    color: #ffffff;
+    padding: 14px 36px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease;
+}
+
+.welcome-btn:hover {
+    background: #ffffff;
+    color: #000000;
+    box-shadow: 0 4px 25px rgba(255, 255, 255, 0.4);
+}
+
+.welcome-overlay.fade-out {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.05);
+}
+
+@keyframes fadeInWelcome {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ======================================= */
+/* ANOTADOR STYLE VIP GLASS */
+/* ======================================= */
+.seccion-anotador {
+    position: relative;
+    width: 100%;
+    margin-top: 40px;
+    padding: 30px 22px;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 24px;
+    box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.5),
+        inset 0 0 15px rgba(255, 255, 255, 0.05);
+    overflow: hidden;
+}
+
+.card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.titulo-seccion {
+    font-family: 'Cinzel', serif;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    margin-bottom: 4px;
+}
+
+.subtitulo-seccion {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 300;
+    color: rgba(255, 255, 255, 0.55);
+    letter-spacing: 1px;
+    margin-bottom: 25px;
+}
+
+.form-presente {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.input-grupo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+}
+
+.input-grupo label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.select-custom {
+    width: 100%;
+    height: 52px;
+    padding: 0 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 300;
+    color: #ffffff;
+    outline: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-overflow: ellipsis;
+}
+
+.select-custom:focus {
+    border-color: rgba(255, 255, 255, 0.5);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+}
+
+.select-custom option {
+    background-color: #0b100e;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+}
+
+.btn-confirmar-glow {
+    position: relative;
+    width: 100%;
+    height: 52px;
+    margin-top: 12px;
+    background: #ffffff;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+.btn-confirmar-glow::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+    transform: skewX(-20deg);
+    animation: buttonShine 4.5s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes buttonShine {
+    0%, 75% { left: -75%; }
+    100% { left: 135%; }
+}
+
+.btn-confirmar-glow span {
+    position: relative;
+    z-index: 1;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #000000;
+}
+
+.btn-confirmar-glow:hover,
+.btn-confirmar-glow:active {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(255, 255, 255, 0.35);
+    background: #f4f4f4;
+}
+
+/* ======================================= */
+/* CONFIRMACIÓN EN PANTALLA (RSVP) */
+/* ======================================= */
+.rsvp-confirmacion {
+    position: relative;
+    z-index: 1;
+    padding: 16px 8px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.rsvp-confirmacion[hidden] {
+    display: none;
+}
+
+.rsvp-titulo {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #ffffff;
+}
+
+.rsvp-texto {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 300;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-secundario {
+    margin-top: 8px;
+    padding: 10px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 12px;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.btn-secundario:hover {
+    background: rgba(255, 255, 255, 0.16);
+}
+
+/* ======================================= */
+/* MOBILE FIXES */
+/* ======================================= */
+@media (max-width: 480px) {
+    .content {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .martini {
+        width: 62px;
+        height: 95px;
+        left: -18px;
+        top: 85px;
+        opacity: 0.18;
+    }
+
+    .martini-right {
+        width: 60px;
+        height: 92px;
+        right: -14px;
+        left: auto;
+        top: 45%;
+        opacity: 0.14;
+        transform: translateY(-50%) rotate(12deg) scaleX(-1);
+    }
+
+    .martini-bottom-left {
+        width: 58px;
+        height: 90px;
+        left: -15px;
+        right: auto;
+        bottom: 40px;
+        top: auto;
+        opacity: 0.12;
+    }
+
+    .jade-name {
+        margin-top: 5px;
+    }
+
+    .jade-name::before {
+        left: -16px;
+        font-size: 14px;
+    }
+
+    .jade-name::after {
+        right: -16px;
+        font-size: 14px;
+    }
+
+    .age-15 {
+        font-size: clamp(90px, 26vw, 115px);
+    }
+}

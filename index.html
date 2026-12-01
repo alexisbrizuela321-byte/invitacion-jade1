@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
+    <title>Invitación 15 Jade</title>
+
+    <!-- VISTA PREVIA AL COMPARTIR (WHATSAPP / REDES) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Mis 15 · Jade">
+    <meta property="og:description" content="Te invito a celebrar mis 15 años. Sábado 16 de Enero de 2027 · 21:00 hs.">
+    <meta property="og:image" content="martini.png">
+
+    <!-- FUENTES -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500&family=Great+Vibes&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- REPRODUCTOR DE AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- DESTELLOS DEL FONDO -->
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+    <div class="sparkle"></div>
+
+    <!-- PANTALLA DE BIENVENIDA (SOLUCIÓN AUDIO) -->
+    <div id="welcome-screen" class="welcome-overlay">
+        <div class="welcome-content">
+            <div class="welcome-initials">JADE</div>
+            <button type="button" id="btn-abrir" class="welcome-btn">Abrir Invitación 🎵</button>
+        </div>
+    </div>
+
+    <!-- CELULAR CONTAINER -->
+    <div class="phone-container">
+
+        <!-- DECORACIONES DE FONDO -->
+        <div class="martini"></div>
+        <div class="martini martini-right"></div>
+        <div class="martini martini-bottom-left"></div>
+        <div class="floating-particles"></div>
+
+        <!-- CONTENIDO PRINCIPAL -->
+        <div class="content">
+
+            <div class="te-invito">
+                Te invito para celebrar mi
+            </div>
+
+            <div class="birthday">
+                Birthday
+            </div>
+
+            <div class="age-15">
+                15
+            </div>
+
+            <div class="jade-name">
+                Jade
+            </div>
+
+            <div class="divider reveal" aria-hidden="true"><span>✦</span></div>
+
+            <!-- CUENTA REGRESIVA -->
+            <div class="countdown-container reveal">
+                <p class="countdown-title">Faltan:</p>
+                <div class="countdown-grid">
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="days">00</span>
+                        <span class="countdown-label">Días</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="hours">00</span>
+                        <span class="countdown-label">Hs</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span class="countdown-number" id="minutes">00</span>
+                        <span class="countdown-label">Min</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FECHA, HORA Y LUGAR -->
+            <div class="event-details reveal">
+                <p class="event-date">Sábado 16 de Enero de 2027</p>
+                <p class="event-time">21:00 hs</p>
+                <p class="event-place">Av. Pte. J. D. Perón 4263 · José C. Paz</p>
+            </div>
+
+            <!-- BOTÓN EFECTO CRISTAL CON LA DIRECCIÓN REAL -->
+            <div class="button-container reveal">
+                <a href="https://maps.google.com/?q=Av.+Pte.+J.+D.+Peron+4263,+Jose+C.+Paz,+Buenos+Aires" target="_blank" class="btn-invitacion">
+                    Ver Ubicación
+                </a>
+            </div>
+
+            <div class="divider reveal" aria-hidden="true"><span>✦</span></div>
+
+            <!-- TARJETA DRESS CODE -->
+            <div class="dress-card reveal">
+                <span class="dress-icon" aria-hidden="true">✦</span>
+                <p class="dress-code">Vestimenta : Elegante Sport</p>
+            </div>
+
+            <!-- SECCIÓN ANOTADOR ESTILO PREMIUM -->
+            <section class="seccion-anotador reveal">
+                <div class="card-glow"></div>
+                <h3 class="titulo-seccion">Anotador de Presentes</h3>
+                <p class="subtitulo-seccion">Buscá tu grupo en la lista para confirmar asistencia</p>
+
+                <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
+                <form
+                    id="rsvp-form"
+                    action="https://docs.google.com/forms/d/e/1FAIpQLSdRi3R1F4nAuOsbV6_62Ljn5FHU8uyPfm9BUfLKer2XY-pkIw/formResponse"
+                    method="POST"
+                    target="hidden_iframe"
+                    class="form-presente"
+                >
+                    <!-- Campo 1: Selección de Grupo -->
+                    <div class="input-grupo">
+                        <label for="invitado-select">Seleccioná tu Grupo</label>
+                        <select name="entry.694346324" id="invitado-select" class="select-custom" required>
+                            <option value="" disabled selected>Buscá tu nombre en la lista...</option>
+                            <option value="Grupo 1 — Noelia Aguinagalde, Tiziano Aguinagalde, Juan Ignacio Martinez, Rene Martinez, Ludmila Suarez">Grupo 1 — Noelia Aguinagalde, Tiziano Aguinagalde, Juan Ignacio Martinez, Rene Martinez, Ludmila Suarez</option>
+                            <option value="Grupo 2 — Carolina Barrionuevo, Mariano Gonzebat, Thomas Gonzebat, Yoselin Gonzebat">Grupo 2 — Carolina Barrionuevo, Mariano Gonzebat, Thomas Gonzebat, Yoselin Gonzebat</option>
+                            <option value="Grupo 3 — Esteban Bett, Fidelina Martinez">Grupo 3 — Esteban Bett, Fidelina Martinez</option>
+                            <option value="Grupo 4 — Daniel Boroski, Rosario Boroski, Alicia Mora">Grupo 4 — Daniel Boroski, Rosario Boroski, Alicia Mora</option>
+                            <option value="Grupo 5 — Alan Brizuela, Alberto Brizuela, Alexis Brizuela, Gianella Brizuela, Gloria Martinez, Camila Mattos, Agustina Peña, Nicolas Ramos">Grupo 5 — Alan Brizuela, Alberto Brizuela, Alexis Brizuela, Gianella Brizuela, Gloria Martinez, Camila Mattos, Agustina Peña, Nicolas Ramos</option>
+                            <option value="Grupo 6 — Romina Eckerdt, Madai Machado, Benjamín Piela, Gustavo Piela">Grupo 6 — Romina Eckerdt, Madai Machado, Benjamín Piela, Gustavo Piela</option>
+                            <option value="Grupo 7 — Evangelina Eckerdt, Melina Leiva">Grupo 7 — Evangelina Eckerdt, Melina Leiva</option>
+                            <option value="Grupo 8 — Viviana Eckerdt, Nahuel Mora, Juan Talotta, Macarena Talotta, Micaela Talotta">Grupo 8 — Viviana Eckerdt, Nahuel Mora, Juan Talotta, Macarena Talotta, Micaela Talotta</option>
+                            <option value="Grupo 9 — Ariel Escobar, Eduardo Escobar, Luana Escobar, Graciela Martinez">Grupo 9 — Ariel Escobar, Eduardo Escobar, Luana Escobar, Graciela Martinez</option>
+                            <option value="Grupo 10 — Melani Fretes, Agustin Martinez, Luciano Martinez, Alma Obregon, Juan Obregon, Carmen Zurita">Grupo 10 — Melani Fretes, Agustin Martinez, Luciano Martinez, Alma Obregon, Juan Obregon, Carmen Zurita</option>
+                            <option value="Grupo 11 — Deivi Gavilan, Leandro Gavilan, Maia Gavilan, Mateo Gavilan, Roxana Pulcinelli, Carina Quispe">Grupo 11 — Deivi Gavilan, Leandro Gavilan, Maia Gavilan, Mateo Gavilan, Roxana Pulcinelli, Carina Quispe</option>
+                            <option value="Grupo 12 — Laura Gonzebat, Facundo Lezcano, Martina Lezcano, Valentina Lezcano">Grupo 12 — Laura Gonzebat, Facundo Lezcano, Martina Lezcano, Valentina Lezcano</option>
+                            <option value="Grupo 13 — Matilde Gonzebat">Grupo 13 — Matilde Gonzebat</option>
+                            <option value="Grupo 14 — Carlos Martinez, Jazmin Martinez, Rocio Martinez, Paola Pulcinelli">Grupo 14 — Carlos Martinez, Jazmin Martinez, Rocio Martinez, Paola Pulcinelli</option>
+                            <option value="Grupo 15 — Francisca Martinez, Alberto Paz, Anabella Paz, Leandro Paz, Sofia Paz">Grupo 15 — Francisca Martinez, Alberto Paz, Anabella Paz, Leandro Paz, Sofia Paz</option>
+                            <option value="Grupo 16 — Camila Rodrigues, Graciela Rodrigues, Daniel Vera">Grupo 16 — Camila Rodrigues, Graciela Rodrigues, Daniel Vera</option>
+                        </select>
+                    </div>
+
+                    <!-- Campo 2: Confirmación -->
+                    <div class="input-grupo">
+                        <label for="asistencia-select">¿Nos acompañan?</label>
+                        <select name="entry.513456913" id="asistencia-select" class="select-custom" required>
+                            <option value="" disabled selected>Seleccioná una opción...</option>
+                            <option value="¡Obvio que sí! 🎉">¡Obvio que sí! 🎉</option>
+                            <option value="No podemos ir 😔">No podemos ir 😔</option>
+                        </select>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <button type="submit" id="btn-confirmar" class="btn-confirmar-glow">
+                        <span>Confirmar Asistencia ✦</span>
+                    </button>
+                </form>
+
+                <div id="rsvp-mensaje" class="rsvp-confirmacion" hidden>
+                    <p class="rsvp-titulo">¡Confirmación enviada! ✦</p>
+                    <p id="rsvp-detalle" class="rsvp-texto"></p>
+                    <button type="button" id="btn-nueva-respuesta" class="btn-secundario">
+                        Cambiar o enviar otra respuesta
+                    </button>
+                </div>
+            </section>
+
+        </div> <!-- /content -->
+
+    </div> <!-- /phone-container -->
+
+    <!-- LÓGICA DE JAVASCRIPT UNIFICADA -->
+    <script>
+        // ==========================================
+        // 1. CONTROL DE INGRESO Y REPRODUCCIÓN
+        // ==========================================
+        function ingresarInvitacion() {
+            const audio = document.getElementById('bg-music');
+            const welcomeScreen = document.getElementById('welcome-screen');
+
+            if (audio) {
+                audio.play().catch(err => console.log("Error al reproducir:", err));
+            }
+
+            if (welcomeScreen) {
+                welcomeScreen.classList.add('fade-out');
+                setTimeout(() => {
+                    welcomeScreen.style.display = 'none';
+                }, 800);
+            }
+        }
+
+        const btnAbrir = document.getElementById('btn-abrir');
+        if (btnAbrir) {
+            btnAbrir.addEventListener('click', ingresarInvitacion);
+        }
+
+        // ==========================================
+        // 2. CONTROL DE LA CUENTA REGRESIVA
+        // ==========================================
+        const fechaEvento = new Date(2027, 0, 16, 21, 0, 0).getTime();
+
+        function actualizarCuentaRegresiva() {
+            const ahora = new Date().getTime();
+            const distancia = fechaEvento - ahora;
+
+            const calculoDias = Math.floor(distancia / (1000 * 60 * 60 * 24));
+            const calculoHoras = Math.floor((distancia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const calculoMinutos = Math.floor((distancia % (1000 * 60 * 60)) / (1000 * 60));
+
+            if (distancia > 0) {
+                document.getElementById("days").innerHTML = calculoDias < 10 ? "0" + calculoDias : calculoDias;
+                document.getElementById("hours").innerHTML = calculoHoras < 10 ? "0" + calculoHoras : calculoHoras;
+                document.getElementById("minutes").innerHTML = calculoMinutos < 10 ? "0" + calculoMinutos : calculoMinutos;
+            } else {
+                clearInterval(actualizador);
+                document.getElementById("days").innerHTML = "00";
+                document.getElementById("hours").innerHTML = "00";
+                document.getElementById("minutes").innerHTML = "00";
+            }
+        }
+
+        actualizarCuentaRegresiva();
+        const actualizador = setInterval(actualizarCuentaRegresiva, 1000);
+
+        // ==========================================
+        // 3. ENVÍO SILENCIOSO A GOOGLE FORMS
+        // ==========================================
+        const rsvpForm = document.getElementById('rsvp-form');
+        const rsvpMensaje = document.getElementById('rsvp-mensaje');
+        const rsvpDetalle = document.getElementById('rsvp-detalle');
+        const btnConfirmar = document.getElementById('btn-confirmar');
+        const btnNuevaRespuesta = document.getElementById('btn-nueva-respuesta');
+        let esperandoConfirmacion = false;
+
+        rsvpForm.addEventListener('submit', function () {
+            esperandoConfirmacion = true;
+            btnConfirmar.disabled = true;
+            btnConfirmar.querySelector('span').textContent = 'Enviando...';
+        });
+
+        document.getElementById('hidden_iframe').addEventListener('load', function () {
+            if (!esperandoConfirmacion) return;
+            esperandoConfirmacion = false;
+
+            const grupoSeleccionado = document.getElementById('invitado-select').value;
+            const asistenciaSeleccionada = document.getElementById('asistencia-select').value;
+
+            rsvpDetalle.textContent = `${grupoSeleccionado} — ${asistenciaSeleccionada}`;
+            rsvpForm.hidden = true;
+            rsvpMensaje.hidden = false;
+
+            btnConfirmar.disabled = false;
+            btnConfirmar.querySelector('span').textContent = 'Confirmar Asistencia ✦';
+        });
+
+        btnNuevaRespuesta.addEventListener('click', function () {
+            rsvpForm.reset();
+            rsvpMensaje.hidden = true;
+            rsvpForm.hidden = false;
+        });
+
+        // ==========================================
+        // 4. REVELADO SUAVE AL HACER SCROLL
+        // ==========================================
+        const scrollRoot = document.querySelector('.phone-container');
+        const elementosReveal = document.querySelectorAll('.reveal');
+
+        if ('IntersectionObserver' in window) {
+            const observador = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observador.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: scrollRoot,
+                threshold: 0.12
+            });
+
+            elementosReveal.forEach(el => observador.observe(el));
+        } else {
+            elementosReveal.forEach(el => el.classList.add('is-visible'));
+        }
+    </script>
+</body>
+
+</html>
