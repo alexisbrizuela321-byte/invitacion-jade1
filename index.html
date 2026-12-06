@@ -127,29 +127,35 @@
                     target="hidden_iframe"
                     class="form-presente"
                 >
-                    <!-- Campo 1: Selección de Grupo -->
-                    <div class="input-grupo">
-                        <label for="invitado-select">Seleccioná tu Grupo</label>
-                        <select name="entry.1320351805" id="invitado-select" class="select-custom" required>
-                            <option value="" disabled selected>Buscá tu nombre en la lista...</option>
-                            <option value="Grupo 1 — Noelia Aguinagalde, Tiziano Aguinagalde, Juan Ignacio Martinez, Rene Martinez, Ludmila Suarez">Grupo 1 — Noelia Aguinagalde, Tiziano Aguinagalde, Juan Ignacio Martinez, Rene Martinez, Ludmila Suarez</option>
-                            <option value="Grupo 2 — Carolina Barrionuevo, Mariano Gonzebat, Thomas Gonzebat, Yoselin Gonzebat">Grupo 2 — Carolina Barrionuevo, Mariano Gonzebat, Thomas Gonzebat, Yoselin Gonzebat</option>
-                            <option value="Grupo 3 — Esteban Bett, Fidelina Martinez">Grupo 3 — Esteban Bett, Fidelina Martinez</option>
-                            <option value="Grupo 4 — Daniel Boroski, Rosario Boroski, Alicia Mora">Grupo 4 — Daniel Boroski, Rosario Boroski, Alicia Mora</option>
-                            <option value="Grupo 5 — Alan Brizuela, Alberto Brizuela, Alexis Brizuela, Gianella Brizuela, Gloria Martinez, Camila Mattos, Agustina Peña, Nicolas Ramos">Grupo 5 — Alan Brizuela, Alberto Brizuela, Alexis Brizuela, Gianella Brizuela, Gloria Martinez, Camila Mattos, Agustina Peña, Nicolas Ramos</option>
-                            <option value="Grupo 6 — Romina Eckerdt, Madai Machado, Benjamín Piela, Gustavo Piela">Grupo 6 — Romina Eckerdt, Madai Machado, Benjamín Piela, Gustavo Piela</option>
-                            <option value="Grupo 7 — Evangelina Eckerdt, Melina Leiva">Grupo 7 — Evangelina Eckerdt, Melina Leiva</option>
-                            <option value="Grupo 8 — Viviana Eckerdt, Nahuel Mora, Juan Talotta, Macarena Talotta, Micaela Talotta">Grupo 8 — Viviana Eckerdt, Nahuel Mora, Juan Talotta, Macarena Talotta, Micaela Talotta</option>
-                            <option value="Grupo 9 — Ariel Escobar, Eduardo Escobar, Luana Escobar, Graciela Martinez">Grupo 9 — Ariel Escobar, Eduardo Escobar, Luana Escobar, Graciela Martinez</option>
-                            <option value="Grupo 10 — Melani Fretes, Agustin Martinez, Luciano Martinez, Alma Obregon, Juan Obregon, Carmen Zurita">Grupo 10 — Melani Fretes, Agustin Martinez, Luciano Martinez, Alma Obregon, Juan Obregon, Carmen Zurita</option>
-                            <option value="Grupo 11 — Deivi Gavilan, Leandro Gavilan, Maia Gavilan, Mateo Gavilan, Roxana Pulcinelli, Carina Quispe">Grupo 11 — Deivi Gavilan, Leandro Gavilan, Maia Gavilan, Mateo Gavilan, Roxana Pulcinelli, Carina Quispe</option>
-                            <option value="Grupo 12 — Laura Gonzebat, Facundo Lezcano, Martina Lezcano, Valentina Lezcano">Grupo 12 — Laura Gonzebat, Facundo Lezcano, Martina Lezcano, Valentina Lezcano</option>
-                            <option value="Grupo 13 — Matilde Gonzebat">Grupo 13 — Matilde Gonzebat</option>
-                            <option value="Grupo 14 — Carlos Martinez, Jazmin Martinez, Rocio Martinez, Paola Pulcinelli">Grupo 14 — Carlos Martinez, Jazmin Martinez, Rocio Martinez, Paola Pulcinelli</option>
-                            <option value="Grupo 15 — Francisca Martinez, Alberto Paz, Anabella Paz, Leandro Paz, Sofia Paz">Grupo 15 — Francisca Martinez, Alberto Paz, Anabella Paz, Leandro Paz, Sofia Paz</option>
-                            <option value="Grupo 16 — Camila Rodrigues, Graciela Rodrigues, Daniel Vera">Grupo 16 — Camila Rodrigues, Graciela Rodrigues, Daniel Vera</option>
-                        </select>
-                    </div>
+                    <!-- Campo 1: Selección de Grupo (ordenado por Apellido, Nombre) -->
+<div class="input-grupo">
+    <label for="invitado-select">Seleccioná tu Grupo</label>
+    <select name="entry.1320351805" id="invitado-select" class="select-custom" required>
+        <option value="" disabled selected>Buscá tu apellido en la lista...</option>
+        <option value="Grupo 1 — Aguinagalde Noelia, Aguinagalde Tiziano, Martinez Juan Ignacio, Martinez Rene, Suarez Ludmila">Grupo 1 — Aguinagalde (Noelia, Tiziano), Martinez (Juan Ignacio, Rene), Suarez Ludmila</option>
+        <option value="Grupo 2 — Barrionuevo Carolina, Gonzebat Mariano, Gonzebat Thomas, Gonzebat Yoselin">Grupo 2 — Barrionuevo Carolina, Gonzebat (Mariano, Thomas, Yoselin)</option>
+        <option value="Grupo 3 — Bett Esteban, Martinez Fidelina">Grupo 3 — Bett Esteban, Martinez Fidelina</option>
+        <option value="Grupo 4 — Boroski Daniel, Boroski Rosario, Mora Alicia">Grupo 4 — Boroski (Daniel, Rosario), Mora Alicia</option>
+        <option value="Grupo 5 — Brizuela Alberto, Brizuela Alexis, Brizuela Gianella, Martinez Gloria, Peña Agustina, Ramos Nicolas">Grupo 5 — Brizuela (Alberto, Alexis, Gianella), Martinez Gloria, Peña Agustina, Ramos Nicolas</option>
+        <option value="Grupo 6 — Brizuela Alan, Mattos Camila">Grupo 6 — Brizuela Alan, Mattos Camila</option>
+        <option value="Grupo 7 — Eckerdt Evangelina">Grupo 7 — Eckerdt Evangelina</option>
+        <option value="Grupo 8 — Eckerdt Viviana, Talotta Juan, Talotta Macarena">Grupo 8 — Eckerdt Viviana, Talotta (Juan, Macarena)</option>
+        <option value="Grupo 9 — Eckerdt Romina, Machado Madai, Piela Benjamín, Piela Gustavo">Grupo 9 — Eckerdt Romina, Machado Madai, Piela (Benjamín, Gustavo)</option>
+        <option value="Grupo 10 — Escobar Ariel, Escobar Eduardo, Escobar Luana, Martinez Graciela">Grupo 10 — Escobar (Ariel, Eduardo, Luana), Martinez Graciela</option>
+        <option value="Grupo 11 — Fretes Melani, Martínez Agustín">Grupo 11 — Fretes Melani, Martínez Agustín</option>
+        <option value="Grupo 12 — Gavilan Deivi, Gavilan Leandro, Gavilan Maia, Gavilan Mateo, Pulcinelli Roxana, Quispe Carina">Grupo 12 — Gavilan (Deivi, Leandro, Maia, Mateo), Pulcinelli Roxana, Quispe Carina</option>
+        <option value="Grupo 13 — Gonzebat Laura, Lezcano Facundo, Lezcano Martina, Lezcano Valentina">Grupo 13 — Gonzebat Laura, Lezcano (Facundo, Martina, Valentina)</option>
+        <option value="Grupo 14 — Gonzebat Matilde">Grupo 14 — Gonzebat Matilde</option>
+        <option value="Grupo 15 — Leiva Melina">Grupo 15 — Leiva Melina</option>
+        <option value="Grupo 16 — Martinez Carlos, Martinez Jazmin, Martinez Rocio, Pulcinelli Paola">Grupo 16 — Martinez (Carlos, Jazmin, Rocio), Pulcinelli Paola</option>
+        <option value="Grupo 17 — Martinez Francisca, Paz Alberto, Paz Anabella, Paz Leandro, Paz Sofia">Grupo 17 — Martinez Francisca, Paz (Alberto, Anabella, Leandro, Sofia)</option>
+        <option value="Grupo 18 — Martinez Luciano, Zurita Carmen">Grupo 18 — Martinez Luciano, Zurita Carmen</option>
+        <option value="Grupo 19 — Mora Nahuel, Talotta Micaela">Grupo 19 — Mora Nahuel, Talotta Micaela</option>
+        <option value="Grupo 20 — Obregón Alma, Obregón Juan">Grupo 20 — Obregón (Alma, Juan)</option>
+        <option value="Grupo 21 — Rodrigues Graciela">Grupo 21 — Rodrigues Graciela</option>
+        <option value="Grupo 22 — Rodrigues Camila, Vera Daniel">Grupo 22 — Rodrigues Camila, Vera Daniel</option>
+    </select>
+</div>
 
                     <!-- Campo 2: Confirmación -->
                     <div class="input-grupo">
